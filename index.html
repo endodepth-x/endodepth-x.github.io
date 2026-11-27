@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EndoDepth-X 2027 — ISBI Challenge</title>
-<meta name="description" content="Robustness and cross-domain generalization in endoscopic monocular depth estimation. IEEE ISBI 2027 Challenge, Lausanne.">
+<meta name="description" content="EndoDepth-X is an accepted IEEE ISBI 2027 challenge on robust, single-frame endoscopic monocular depth estimation across SCARED, Hamlyn and C3VD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@ h2{font-size:clamp(27px,3.6vw,38px); line-height:1.16; font-weight:700}
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .stat:nth-child(3) .big{background:linear-gradient(120deg,var(--magenta),var(--amber)); -webkit-background-clip:text; background-clip:text; color:transparent}
-.stat h4{font-size:14px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--txt); margin-bottom:9px}
+.stat h3{font-size:14px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--txt); margin-bottom:9px}
 .stat p{margin:0; font-size:14px; color:var(--muted); line-height:1.65}
 
 /* corruption gallery */
@@ -182,7 +182,7 @@ h2{font-size:clamp(27px,3.6vw,38px); line-height:1.16; font-weight:700}
 .person:nth-child(2) .av{background:linear-gradient(140deg,var(--indigo),var(--magenta))}
 .person:nth-child(3) .av{background:linear-gradient(140deg,var(--magenta),var(--amber))}
 .person:nth-child(4) .av{background:linear-gradient(140deg,var(--amber),var(--violet))}
-.person h4{font-size:16px; font-weight:600; margin-bottom:5px}
+.person h3{font-size:16px; font-weight:600; margin-bottom:5px}
 .person .role{font-size:10.5px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--violet); margin-bottom:8px}
 .person p{margin:0; font-size:13px; color:var(--dim); line-height:1.55}
 
@@ -222,21 +222,18 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
 
 <header id="top">
   <div class="wrap">
-    <div class="eyebrow">IEEE ISBI 2027 Challenge</div>
-    <div class="pills" style="margin:0 0 18px">
-      <span class="pill status">Proposal stage — pending ISBI acceptance</span>
-    </div>
+    <div class="eyebrow">Accepted IEEE ISBI 2027 Challenge</div>
     <h1>Depth that survives<br><span class="grad">the real procedure.</span></h1>
     <p class="lede">
-      Endoscopic depth models are tested on the same scope, the same tissue and the same clean
-      frames they were trained on. <b>EndoDepth-X</b> tests them where it actually matters —
-      on degraded images the model was never shown.
+      <b>EndoDepth-X</b> asks how much of a monocular depth model survives when an endoscopic image
+      degrades in ways the model was never shown. Train one model on three public collections, then
+      face a single-frame test across all three under unseen degradation realizations.
     </p>
     <div class="pills">
       <span class="pill">📍 <b>EPFL Lausanne</b> · 25–28 May 2027</span>
-      <span class="pill">🗂 <b>15,351</b> training frames</span>
-      <span class="pill">🐳 <b>Docker</b> evaluation</span>
-      <span class="pill">🧩 <b>Baseline</b> models provided</span>
+      <span class="pill">🗂 <b>3</b> collections</span>
+      <span class="pill">🧠 <b>1 model</b> for all three</span>
+      <span class="pill">🐳 <b>Offline Docker</b> evaluation</span>
     </div>
   </div>
 </header>
@@ -245,31 +242,32 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-k">Overview</div>
-      <h2>Train on one dataset. Get tested on the hard stuff.</h2>
+      <h2>One model. Three collections. No shortcuts.</h2>
       <p>
         Depth estimation is the foundation of endoscopic 3D reconstruction, navigation, lesion sizing
-        and surgical AR. When depth quietly fails, everything built on top of it fails too.
-        Participants train on a single public dataset and are scored on held-back frames of it,
-        corrupted with degradations they never see.
+        and surgical AR. When depth quietly fails, everything built on top of it fails too. Teams train
+        one model on <b style="color:var(--txt)">SCARED, Hamlyn and C3VD</b>, and that same model is
+        scored on held-back frames from every collection.
       </p>
     </div>
 
     <div class="card t1">
-      <h3>Degraded images</h3>
+      <h3>A strictly single-frame task</h3>
       <p>
-        Same scope, same tissue — but the frame is a mess. Specular glare, motion blur, poor
-        exposure, sensor noise, a fogged lens. Everything that happens in a real procedure and
-        never happens in a benchmark.
+        Given one endoscopic frame, predict a dense depth map at the same resolution. The task is
+        <b style="color:var(--txt)">single-frame</b>: every depth map is predicted from one image,
+        with <b style="color:var(--txt)">no temporal context</b> at inference.
       </p>
     </div>
 
     <div class="card" style="margin-top:22px">
-      <h3>How we score it</h3>
+      <h3>Ranking rewards robustness across collections</h3>
       <p>
-        Ranking is by <b style="color:var(--txt)">mDERS</b>, a single robustness score published with the
-        EndoDepth benchmark. It rewards models that stay accurate <i>and</i> keep their errors small as
-        conditions get worse, and it needs no reference model — so no team's score depends on which
-        baseline we happened to pick. Higher is better.
+        The degraded condition determines the ranking; clean reference results are reported but do not
+        rank. mDERS is computed separately for each collection, then teams are ranked within SCARED,
+        Hamlyn and C3VD and the three ranks are averaged. <b style="color:var(--txt)">Scores are never averaged across collections.</b> Ties are broken by each team's worst DERS over all degradations
+        and collections; the higher worst-case value also decides the <b style="color:var(--txt)">Most
+        Robust Method</b> award.
       </p>
     </div>
   </div>
@@ -279,46 +277,47 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-k">Dataset</div>
-      <h2>The data</h2>
+      <h2>Three sources, one hidden test</h2>
       <p>
-        Built on <b style="color:var(--txt)">SCARED</b> — nine recording sessions of porcine abdominal
-        anatomy with structured-light depth ground truth, released as an EndoVis sub-challenge at
-        MICCAI 2019. On top of it we apply the degradations an endoscopic frame actually suffers.
+        SCARED provides porcine abdominal recordings with structured-light measurements, Hamlyn brings
+        in-vivo laparoscopic and endoscopic video with stereo-derived depth, and C3VD provides colon
+        phantom recordings with depth from 2D–3D registration. Their different anatomy, instruments
+        and working distances are part of the challenge.
       </p>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <div class="big">15,351</div>
-        <h4>Training set</h4>
-        <p>Frames with depth ground truth, plus every published degradation. Yours to train on however you like.</p>
+        <div class="big">3</div>
+        <h3>Public collections</h3>
+        <p>Training splits from SCARED, Hamlyn and C3VD, with ground truth and published split files.</p>
       </div>
       <div class="stat">
-        <div class="big">1,705</div>
-        <h4>Validation set</h4>
-        <p>Images only, no ground truth. Upload a <b style="color:var(--txt)">.zip</b> of your depth maps for public leaderboard feedback.</p>
+        <div class="big">200 × 3</div>
+        <h3>Held-back source frames</h3>
+        <p>The hidden test has 200 held-back frames per collection: 600 source frames in total.</p>
       </div>
       <div class="stat">
-        <div class="big">Hidden</div>
-        <h4>Test set</h4>
-        <p>Never downloadable. Held-back frames, corrupted with degradations we do not publish. Scored inside our infrastructure.</p>
+        <div class="big">24,000</div>
+        <h3>Degraded test images</h3>
+        <p>Eight withheld degradations at five strengths produce 8,000 images per collection for every submission.</p>
       </div>
     </div>
 
     <div class="callout">
       <div>
-        <h3>Baselines and toolkit provided</h3>
+        <h3>What “unseen” means</h3>
         <p>
-          Four evaluated depth models and the open-source degradation generator ship with the
-          challenge, so every team starts from the same place and nobody has to rebuild the
-          benchmark to enter.
+          The names of the eight withheld degradations and the clinical reason for each are published
+          at launch. Their implementations, parameters, severity distribution and seeds remain with the
+          organizers, as does the subset actually scored. The sixteen public pre-evaluation degradations
+          are a different set.
         </p>
       </div>
-      <a class="btn ghost" href="https://github.com/Ivanrs297/endoscopycorruptions">View repository ↗</a>
     </div>
 
     <div style="margin-top:44px">
-      <div class="grp-lab">A few of the degradations</div>
+      <div class="grp-lab">Examples from the public degradation suite</div>
       <div class="gal">
         <figure><img src="assets/k_brightness.jpg" alt="Over-exposure"><figcaption>Over-exposure</figcaption></figure>
         <figure><img src="assets/k_fog.jpg" alt="Fogged lens"><figcaption>Fogged lens</figcaption></figure>
@@ -332,8 +331,11 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
     </div>
 
     <div class="note">
-      <b>The test degradations are not on this page.</b> You train against the published ones.
-      We score you on others — kept back on purpose, so nobody can tune for the answer sheet.
+      <b>Hidden test:</b> the same 200 held-back frames per collection are evaluated clean and under
+      eight withheld degradations at five strengths. Teams know the degradation names at launch, but
+      cannot train against the implementations or image realizations used for scoring. The public
+      derivatives SCARED-C, Hamlyn-C and C3VD-C include source test splits and ground truth, so they
+      are out of bounds for training and model selection.
     </div>
   </div>
 </section>
@@ -342,41 +344,44 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-k">Submission</div>
-      <h2>Three steps</h2>
-      <p>Only the last one counts toward the ranking.</p>
+      <h2>Two evaluation phases</h2>
+      <p>
+        Registration, submissions, challenge data and the leaderboard live on Synapse. Hamlyn is not redistributed: teams obtain it under its original release terms and apply the published split
+        files. This page is the overview; Synapse carries the operational files, queues and discussion forum.
+      </p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>Register and get the data</h3>
-        <p>Sign up on the challenge platform and download the training set with its ground truth, plus the baseline models and the degradation toolkit.</p>
-        <div class="what">You get: <b>images + answers</b></div>
+        <h3>Join on Synapse</h3>
+        <p>Create a Synapse account, become a Certified User, form a team of at most three people, accept the rules and obtain the training data.</p>
+        <div class="what">Train: <b>one model for all three collections</b></div>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Submit a .zip to validate</h3>
-        <p>Run your model on the validation images, upload your depth maps as a zip, and see where you stand on the public leaderboard. Practice round.</p>
-        <div class="what">You get: <b>images only</b></div>
+        <h3>Pre-evaluation</h3>
+        <p>From 5 January 2027, upload an archive of depth maps for the released frames. Scores appear on the public leaderboard, with four submissions per team per day.</p>
+        <div class="what">Format: <b>.tar.gz archive · does not rank</b></div>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h3>Submit a Docker container</h3>
-        <p>Nothing to download. We run your container on our side, offline, against images you never see. Your model comes to the data. This is the official ranking.</p>
-        <div class="what">You get: <b>nothing — and that's the point</b></div>
+        <h3>Test phase</h3>
+        <p>From 25 January to 12 February 2027, submit one Docker image per team. The organizers run it offline, without network access, on the hidden test set. Hardware, memory and time limits are announced before the phase opens.</p>
+        <div class="what">Limit: <b>one submission for the whole phase · ranks</b></div>
       </div>
     </div>
 
     <div class="cta-row">
-      <a class="btn big" href="#register">Register — opens December 2026</a>
+      <a class="btn big" href="#register">Challenge registration</a>
     </div>
 
     <div class="card" style="margin-top:34px">
       <h3>Awards and recognition</h3>
       <p>
         Certificates for the top three teams and for Most Robust Method, talks by the top-ranked teams
-        at the on-site session at ISBI 2027, and co-authorship on the joint challenge paper for every
-        team that releases its inference code.
+        at the ISBI 2027 session, and eligibility for awards and co-authorship on the joint challenge
+        paper for ranked teams that release their inference code and submit a method description.
       </p>
     </div>
   </div>
@@ -391,33 +396,37 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
 
     <div class="chips">
       <div class="chip key">
-        <div class="d">01 Dec</div><div class="y">2026</div>
-        <div class="l">Registration opens · training data</div>
+        <div class="d">1 December</div><div class="y">2026</div>
+        <div class="l">Launch · registration opens · training data released</div>
       </div>
       <div class="chip">
-        <div class="d">05 Jan</div><div class="y">2027</div>
-        <div class="l">Validation data</div>
+        <div class="d">5 January</div><div class="y">2027</div>
+        <div class="l">Pre-evaluation frames released · public leaderboard opens and does not rank</div>
       </div>
       <div class="chip">
-        <div class="d">25 Jan</div><div class="y">2027</div>
-        <div class="l">Test phase opens</div>
+        <div class="d">25 January</div><div class="y">2027</div>
+        <div class="l">Test phase opens · one Docker submission per team</div>
       </div>
       <div class="chip">
-        <div class="d">12 Feb</div><div class="y">2027</div>
+        <div class="d">12 February</div><div class="y">2027</div>
         <div class="l">Test phase closes</div>
       </div>
-      <div class="chip">
-        <div class="d">18 Feb</div><div class="y">2027</div>
-        <div class="l">Results to participants</div>
+      <div class="chip" aria-label="February 2027 (date to be announced)">
+        <div class="d">February 2027</div><div class="y">Date to be announced</div>
+        <div class="l">Results released to participants before the ISBI paper deadline</div>
       </div>
       <div class="chip">
-        <div class="d">26 Feb</div><div class="y">2027</div>
-        <div class="l">ISBI 2027 paper deadline</div>
+        <div class="d">26 February</div><div class="y">2027</div>
+        <div class="l">ISBI 2027 challenge paper deadline · 4 pages · IEEE format</div>
       </div>
       <div class="chip key">
         <div class="d">25–28 May</div><div class="y">2027</div>
-        <div class="l">On-site session · ISBI, EPFL Lausanne</div>
+        <div class="l">Challenge session and winners announced · ISBI 2027 · EPFL Lausanne</div>
       </div>
+    </div>
+    <div class="note">
+      <b>Deadlines:</b> 23:59 Anywhere on Earth (UTC−12). The leaderboard remains open after the
+      conference as a standing benchmark.
     </div>
   </div>
 </section>
@@ -429,44 +438,62 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
       <h2>Organizing team</h2>
     </div>
 
-    <div class="grp-lab">Core organizers</div>
+    <div class="grp-lab">Organizers</div>
     <div class="people">
       <div class="person">
         <div class="av">GO</div>
-        <h4>Gilberto Ochoa-Ruiz</h4>
+        <h3>Gilberto Ochoa Ruiz</h3>
         <div class="role">Primary contact</div>
-        <p>School of Engineering and Sciences<br>Tecnológico de Monterrey, Mexico</p>
+        <p>Tecnológico de Monterrey</p>
       </div>
       <div class="person">
         <div class="av">IR</div>
-        <h4>Ivan Reyes-Amezcua</h4>
-        <p>CINVESTAV Unidad Guadalajara<br>Mexico</p>
+        <h3>Ivan Reyes Amezcua</h3>
+        <p>Tecnológico de Monterrey</p>
       </div>
       <div class="person">
         <div class="av">RE</div>
-        <h4>Ricardo Espinosa</h4>
-        <p>Universidad Panamericana, Aguascalientes, Mexico<br>CRAN · Université de Lorraine &amp; CNRS, France</p>
+        <h3>Ricardo Espinosa Loera</h3>
+        <p>Universidad Panamericana</p>
       </div>
       <div class="person">
         <div class="av">RM</div>
-        <h4>Rodrigo Medellín-Robles</h4>
-        <p>Universidad Autónoma de Querétaro<br>Mexico</p>
+        <h3>Rodrigo Medellin Robles</h3>
+        <p>Universidad Autónoma de Querétaro</p>
+      </div>
+      <div class="person">
+        <div class="av">CC</div>
+        <h3>Constanza Corvera Zambrana</h3>
+        <p>Universidad Panamericana</p>
       </div>
     </div>
-    <!-- Add "Advisors" and "Contributors" groups here once confirmed:
-         copy the .grp-lab + .people block above. -->
+
+    <div class="grp-lab" style="margin-top:36px">Clinical collaborators</div>
+    <div class="people">
+      <div class="person">
+        <div class="av">MR</div>
+        <h3>Meritxell Ruiz Solorio</h3>
+      </div>
+      <div class="person">
+        <div class="av">TP</div>
+        <h3>Temara Perez Jeldres</h3>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="register" style="padding-bottom:40px">
   <div class="wrap">
     <div class="card" style="text-align:center; padding:56px 32px; background:linear-gradient(160deg,rgba(123,92,255,.14),rgba(255,145,66,.05))">
-      <h2 style="margin-bottom:16px">Registration opens December 2026</h2>
+      <h2 style="margin-bottom:16px">The challenge launches 1 December 2026</h2>
       <p style="color:var(--muted); max-width:52ch; margin:0 auto 30px; font-size:16.5px">
-        Want to be told the moment the data and the submission page go live? Drop us a line.
+        Registration, submissions, available challenge data and the leaderboard live on Synapse; Hamlyn
+        remains under its original release terms. Use the Discussion tab there for questions; this page
+        remains the public overview.
       </p>
       <div>
-        <a class="btn" href="mailto:rmedellin07@alumnos.uaq.mx?subject=EndoDepth-X%202027%20—%20keep%20me%20posted">Contact organizers</a>
+        <!-- SYNAPSE CHALLENGE URL: update this single href if the project location changes. -->
+        <a class="btn" href="https://www.synapse.org/Synapse:syn78754691">Register and submit on Synapse</a>
         <a class="btn ghost" href="https://arxiv.org/abs/2409.19930" style="margin-left:10px">Read the paper ↗</a>
       </div>
     </div>
@@ -485,7 +512,7 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
       </div>
       <div>
         <p>
-          <a href="mailto:rmedellin07@alumnos.uaq.mx">rmedellin07@alumnos.uaq.mx</a><br>
+          Questions: Synapse Discussion tab<br>
           <a href="https://arxiv.org/abs/2409.19930">EndoDepth paper · arXiv:2409.19930</a><br>
           <a href="https://github.com/Ivanrs297/endoscopycorruptions">endoscopycorruptions ↗</a><br>
           <a href="https://biomedicalimaging.org/2027/">ISBI 2027 ↗</a>
@@ -493,9 +520,9 @@ footer{border-top:1px solid var(--line); padding:54px 0 44px; background:rgba(0,
       </div>
     </div>
     <div class="fine">
-      Dates and dataset details are provisional and may change. Figures reproduced from
-      Reyes-Amezcua et al., arXiv:2409.19930. SCARED is the property of its original providers
-      and is used under its own licence.
+      EndoDepth-X is an accepted IEEE ISBI 2027 challenge. Figures are reproduced from
+      Reyes-Amezcua et al., arXiv:2409.19930. Source datasets remain the property of their original
+      providers and are used under their respective terms.
     </div>
   </div>
 </footer>

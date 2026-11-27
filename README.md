@@ -1,7 +1,8 @@
 # EndoDepth-X 2027 — challenge website
 
-Static site for the proposed IEEE ISBI 2027 challenge. Plain HTML + CSS, no build step,
-no JavaScript. Everything lives in `index.html`; images in `assets/`.
+Static site for the accepted IEEE ISBI 2027 challenge. Plain HTML + CSS, no build step,
+no JavaScript. Everything lives in `index.html`; images in `assets/`. Challenge registration,
+data, submissions and the leaderboard are hosted on Synapse.
 
 ## Deploy to GitHub Pages
 
