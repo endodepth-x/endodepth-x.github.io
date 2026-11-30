@@ -99,6 +99,18 @@ nav.solid{background:rgba(3,17,43,.94); border-bottom-color:var(--rule)}
 }
 .legend .bar{width:8px; height:104px; border-radius:4px; background:linear-gradient(180deg,var(--near),var(--wall) 40%,var(--lumen) 75%,var(--abyss)); outline:1px solid var(--rule-2)}
 
+/* countdown to the next key date */
+.countdown{margin-top:2.1rem}
+.cd-what{font-family:var(--mono); font-size:.84rem; color:var(--near)}
+.cd-clock{display:flex; flex-wrap:wrap; margin:.7rem 0 0; padding:0; list-style:none}
+.cd-clock li{display:flex; align-items:baseline; gap:.4em; padding:0 1.3em; border-left:1px solid var(--rule-2)}
+.cd-clock li:first-child{padding-left:0; border-left:0}
+.cd-clock b{font-family:var(--display); font-weight:600; font-variation-settings:"opsz" 96; font-size:clamp(1.9rem,3.4vw,2.7rem); line-height:1; letter-spacing:-.03em; color:var(--surface); font-variant-numeric:tabular-nums}
+.cd-clock span{font-family:var(--mono); font-size:.78rem; color:var(--muted)}
+.cd-date{margin-top:.6rem; font-family:var(--mono); font-size:.78rem; color:var(--muted)}
+.hero-contact{margin-top:1.6rem; font-size:.95rem; color:var(--surface); opacity:.9}
+.side-contact{margin-top:1.4rem; font-size:.98rem; line-height:1.6}
+
 /* sections */
 section{padding:clamp(64px,9vw,120px) 0; border-top:1px solid var(--rule); scroll-margin-top:60px}
 .sec{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(28px,5vw,72px); align-items:start}
@@ -194,6 +206,7 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
 }
 @media(max-width:640px){
   body{font-size:16px}
+  .cd-clock li{padding:0 .9em}
   .hero .scrim{background:linear-gradient(0deg, var(--abyss) 0%, rgba(3,17,43,.9) 34%, rgba(3,17,43,.62) 62%, rgba(3,17,43,.1) 100%)}
   .hero-in{padding-top:46vh}
   .legend{top:84px; bottom:auto}
@@ -244,6 +257,17 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
       <li><b>1 model</b> for all three</li>
       <li><b>Offline Docker</b> evaluation</li>
     </ul>
+    <div class="countdown" id="countdown" hidden>
+      <p class="cd-what" id="cd-what"></p>
+      <ul class="cd-clock" role="timer" aria-live="off">
+        <li><b id="cd-d">0</b><span>days</span></li>
+        <li><b id="cd-h">00</b><span>hours</span></li>
+        <li><b id="cd-m">00</b><span>min</span></li>
+        <li><b id="cd-s">00</b><span>sec</span></li>
+      </ul>
+      <p class="cd-date" id="cd-date"></p>
+    </div>
+    <p class="hero-contact">Questions and comments: <a class="link" href="mailto:challenge@endodepthx.org">challenge@endodepthx.org</a></p>
   </div>
   <div class="legend" aria-hidden="true"><span>near</span><span class="bar"></span><span>far</span></div>
 </header>
@@ -465,6 +489,7 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
     <div class="sec-side">
       <div class="sec-k"><i>05</i>Committee</div>
       <h2>Organizing team</h2>
+      <p class="side-contact">Write to the organizers at<br><a class="link" href="mailto:challenge@endodepthx.org">challenge@endodepthx.org</a></p>
     </div>
     <div>
       <p class="label">Organizers</p>
@@ -547,13 +572,14 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
     <h2>The challenge launches 1 December 2026</h2>
     <p>
       Registration, submissions, available challenge data and the leaderboard live on Synapse; Hamlyn
-      remains under its original release terms. Use the Discussion tab there for questions; this page
-      remains the public overview.
+      remains under its original release terms. For questions and comments, use the Discussion tab there or write to
+      <a class="link" href="mailto:challenge@endodepthx.org">challenge@endodepthx.org</a>; this page remains the public overview.
     </p>
     <div class="actions">
       <!-- SYNAPSE CHALLENGE URL: update this single href if the project location changes. -->
       <a class="btn big" href="https://www.synapse.org/Synapse:syn78754691">Register and submit on Synapse</a>
       <a class="link" href="https://arxiv.org/abs/2409.19930">Read the paper ↗</a>
+      <a class="link" href="mailto:challenge@endodepthx.org">Email the organizers</a>
     </div>
   </div>
 </section>
@@ -572,7 +598,8 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
       </div>
       <div>
         <p>
-          Questions: Synapse Discussion tab<br>
+          Questions and comments: <a href="mailto:challenge@endodepthx.org">challenge@endodepthx.org</a><br>
+          Synapse Discussion tab<br>
           <a href="https://arxiv.org/abs/2409.19930">EndoDepth paper · arXiv:2409.19930</a><br>
           <a href="https://github.com/Ivanrs297/endoscopycorruptions">endoscopycorruptions ↗</a><br>
           <a href="https://biomedicalimaging.org/2027/">ISBI 2027 ↗</a>
@@ -686,6 +713,43 @@ footer{border-top:1px solid var(--rule); padding:52px 0 44px; font-size:.92rem}
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+})();
+</script>
+
+<script>
+// Countdown to the next key date. Openings at 00:00 and deadlines at 23:59 Anywhere on Earth (UTC-12).
+(() => {
+  const milestones = [
+    ['2026-12-01T00:00:00-12:00', 'Registration opens in', '1 December 2026 · launch'],
+    ['2027-01-05T00:00:00-12:00', 'Public leaderboard opens in', '5 January 2027 · pre-evaluation'],
+    ['2027-01-25T00:00:00-12:00', 'Test phase opens in', '25 January 2027 · Docker submissions'],
+    ['2027-02-12T23:59:00-12:00', 'Test phase closes in', '12 February 2027 · 23:59 AoE'],
+    ['2027-02-26T23:59:00-12:00', 'Challenge paper deadline in', '26 February 2027 · 23:59 AoE'],
+    ['2027-05-25T00:00:00+02:00', 'Challenge session at ISBI 2027 in', '25–28 May 2027 · EPFL Lausanne'],
+  ].map(([t, what, date]) => ({ t: Date.parse(t), what, date }));
+  const box = document.getElementById('countdown');
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  let current = null;
+  function tick() {
+    const now = Date.now();
+    const next = milestones.find(m => m.t > now);
+    if (!next) { box.hidden = true; return; }
+    if (next !== current) {
+      current = next;
+      el('cd-what').textContent = next.what;
+      el('cd-date').textContent = next.date;
+      box.hidden = false;
+    }
+    let s = Math.floor((next.t - now) / 1000);
+    const d = Math.floor(s / 86400); s %= 86400;
+    el('cd-d').textContent = d;
+    el('cd-h').textContent = pad(Math.floor(s / 3600));
+    el('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    el('cd-s').textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 
